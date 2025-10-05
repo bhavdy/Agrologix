@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  /* ---------------- Chat Capsule (Centered on Page) ---------------- */
+  #chat-capsule {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #006400;
+    color: #fff;
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #chat-capsule:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+
+  /* ---------------- Fullscreen Chat Modal ---------------- */
+  #chatbot-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  #chatbot-box {
+    width: 90%;
+    max-width: 900px;
+    height: 80%;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-30px);
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  #chatbot-box.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ---------------- Modal Header ---------------- */
+  #chatbot-header {
+    background: #006400;
+    color: #fff;
+    padding: 1rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #chatbot-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  #chatbot-header button:hover {
+    transform: scale(1.2);
+  }
+
+  /* ---------------- Chatbot iframe ---------------- */
+  #chatbot-box iframe {
+    flex: 1;
+    border: none;
+    width: 100%;
+  }
+
+  @media (max-width: 600px) {
+    #chatbot-box {
+      height: 90%;
+    }
+  }
+</style>
+
+<!-- ---------------- Chat Capsule (Centered) ---------------- -->
+<div id="chat-capsule">🤖 Chat with AI</div>
+
+<!-- ---------------- Fullscreen Modal ---------------- -->
+<div id="chatbot-modal">
+  <div id="chatbot-box">
+    <div id="chatbot-header">
+      <span>AI Assistant for Farmers</span>
+      <button id="close-chat">✖</button>
+    </div>
+    <iframe 
+      src="https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/10/04/11/20251004111058-PDIOJEY6.json"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chatCapsule = document.getElementById("chat-capsule");
+  const chatModal = document.getElementById("chatbot-modal");
+  const chatbotBox = document.getElementById("chatbot-box");
+  const closeBtn = document.getElementById("close-chat");
+
+  // Open Chatbot Modal
+  chatCapsule.addEventListener("click", () => {
+    chatModal.style.display = "flex";
+    setTimeout(() => {
+      chatbotBox.classList.add("show");
+    }, 50);
+  });
+
+  // Close Chatbot Modal
+  closeBtn.addEventListener("click", () => {
+    chatbotBox.classList.remove("show");
+    setTimeout(() => { chatModal.style.display = "none"; }, 300);
+  });
+
+  // Close if clicked outside chatbot box
+  chatModal.addEventListener("click", (e) => {
+    if (e.target === chatModal) {
+      chatbotBox.classList.remove("show");
+      setTimeout(() => { chatModal.style.display = "none"; }, 300);
+    }
+  });
+});
+</script>
+{% endblock %}

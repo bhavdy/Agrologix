@@ -1,0 +1,14 @@
+Flask
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+scikit-learn
+nltk
+flask_sqlalchemy
+flask_login
+flask_wtf
+Werkzeug
+python-dotenv
+reportlab

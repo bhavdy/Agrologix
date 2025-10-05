@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* ===== About Section Styles ===== */
+.about {
+    background: linear-gradient(135deg, #d7f3e3, #a1d6b9);
+    padding: 70px 20px 90px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #006400; /* main green text color */
+    display: flex;
+    justify-content: center;
+}
+
+.about-container {
+    max-width: 900px;
+    background: #ffffffdd;
+    padding: 50px 60px;
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(38, 115, 75, 0.3);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.about-container:hover {
+    transform: translateY(-8px);
+}
+
+.about h2 {
+    font-size: 3rem;
+    color: #006400; /* heading in dark green */
+    margin-bottom: 20px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px #a4d792;
+}
+
+.about p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #006400; /* paragraph text in green */
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.features-list li {
+    font-size: 1.1rem;
+    background: #e6f0e9;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(38, 115, 75, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #006400; /* feature item text */
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.features-list li:hover {
+    background-color: #a4d792; /* lighter green on hover */
+    color: #164b2f; /* darker green text on hover */
+    cursor: default;
+}
+
+.features-list li::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+}
+
+/* Feature icons */
+.features-list li:nth-child(1)::before {
+    content: '📊';
+}
+.features-list li:nth-child(2)::before {
+    content: '📈';
+}
+.features-list li:nth-child(3)::before {
+    content: '🤖';
+}
+.features-list li:nth-child(4)::before {
+    content: '💬';
+}
+
+/* Button styles */
+#learnMoreBtn {
+    background-color: #006400; /* main green button */
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 8px 20px rgba(42, 127, 98, 0.4);
+    letter-spacing: 0.8px;
+}
+
+#learnMoreBtn:hover {
+    background-color: #164b2f; /* darker green on hover */
+    transform: scale(1.05);
+}
+
+/* Hidden content */
+.hidden {
+    display: none;
+}
+
+#moreInfo {
+    margin-top: 30px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #006400; /* green for more info text */
+    font-weight: 500;
+    background-color: #e6f0e9;
+    padding: 25px 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 12px rgba(38, 115, 75, 0.15);
+    user-select: text;
+    transition: opacity 0.4s ease;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .about-container {
+        padding: 40px 30px;
+    }
+    .features-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .about h2 {
+        font-size: 2.2rem;
+    }
+}
+</style>
+
+<section class="about" aria-labelledby="aboutTitle">
+    <div class="about-container">
+        <h2 id="aboutTitle">About BloomWatch</h2>
+        <p>BloomWatch is a cutting-edge platform designed to empower farmers and researchers by analyzing and visualizing environmental data efficiently.</p>
+        
+        <ul class="features-list" aria-label="Features List">
+            <li> Upload CSV data and extract insights instantly.</li>
+            <li> Create custom visualizations and charts.</li>
+            <li> Get AI-based recommendations for better decision-making.</li>
+            <li> Ask questions and get answers via our AI Chatbot.</li>
+        </ul>
+
+        <button id="learnMoreBtn" aria-expanded="false" aria-controls="moreInfo">Learn More</button>
+        <div id="moreInfo" class="hidden" tabindex="0">
+            <p>BloomWatch leverages advanced analytics and AI to provide actionable insights, helping optimize crop health, predict environmental trends, and improve yield efficiency. Our platform is intuitive, interactive, and tailored for practical agricultural needs.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const learnBtn = document.getElementById("learnMoreBtn");
+    const moreInfo = document.getElementById("moreInfo");
+
+    learnBtn.addEventListener("click", function() {
+        const isHidden = moreInfo.classList.contains("hidden");
+        if (isHidden) {
+            moreInfo.classList.remove("hidden");
+            learnBtn.textContent = "Show Less";
+            learnBtn.setAttribute("aria-expanded", "true");
+        } else {
+            moreInfo.classList.add("hidden");
+            learnBtn.textContent = "Learn More";
+            learnBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+</script>
+{% endblock %}

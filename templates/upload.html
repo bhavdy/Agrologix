@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .upload-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 30px 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .upload-container h2 {
+        text-align: center;
+        color: #006400;
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    input[type="file"] {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 12px;
+        border: none;
+        background-color: #006400;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #004d00;
+    }
+
+    .flashes {
+        margin-bottom: 20px;
+        padding: 10px;
+        background-color: #e0ffe0;
+        border: 1px solid #00aa00;
+        border-radius: 5px;
+        color: #006400;
+    }
+</style>
+
+<div class="upload-container">
+    <h2>Upload Your CSV Data</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flashes">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required accept=".csv">
+        <button type="submit">Upload CSV</button>
+    </form>
+</div>
+{% endblock %}

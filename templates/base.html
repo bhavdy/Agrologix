@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{% block title %}BloomWatch{% endblock %}</title>
+<style>
+  /* ---------------- Reset ---------------- */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: Arial, sans-serif; background-color: #f5f5f5; color: #333; }
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+
+  /* ---------------- Navbar ---------------- */
+  .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #115111;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+  .navbar .logo a { color: white; font-size: 24px; font-weight: bold; text-decoration: none; }
+  .navbar .nav-links { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; position: relative; }
+  .navbar .nav-links li { position: relative; }
+  .navbar .nav-links li a {
+      color: white; text-decoration: none; padding: 5px 10px; border-radius: 5px; transition: 0.3s; cursor: pointer;
+  }
+  .navbar .nav-links li a:hover { background-color: rgb(5, 5, 5); color: #006400; }
+
+  /* Dropdown Menu */
+  .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background-color: #1d3b10;
+      min-width: 220px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      z-index: 200;
+  }
+  .dropdown-content .card { padding: 15px 20px; border-bottom: 1px solid #f0f0f0; color: #006400; }
+  .dropdown-content .card:last-child { border-bottom: none; }
+  .dropdown-content .card h3 { margin-bottom: 5px; font-size: 1rem; }
+  .dropdown-content.show { display: block; }
+
+  /* Burger menu for mobile */
+  .burger { display: none; cursor: pointer; }
+  .burger div { width: 25px; height: 3px; background-color: white; margin: 5px; transition: 0.3s; }
+
+  /* ---------------- Content ---------------- */
+  .content { flex: 1; padding: 50px 20px; }
+
+  /* ---------------- Footer ---------------- */
+  footer {
+    background: #004b23;
+    color: white;
+    padding: 60px 40px 30px;
+    font-family: Arial, sans-serif;
+    flex-shrink: 0;
+  }
+  footer .footer-container { max-width: 1300px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+  footer .footer-section { flex: 1 1 250px; min-width: 250px; }
+  footer h4 { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; color: white; }
+  footer p, footer li, footer a { color: white; font-size: 1rem; line-height: 1.6; }
+  footer ul { list-style: none; padding: 0; }
+  footer ul li { margin-bottom: 12px; }
+  footer ul li a { color: white; text-decoration: none; }
+  footer ul li a:hover { text-decoration: underline; }
+  footer form { display: flex; gap: 10px; flex-wrap: wrap; }
+  footer input[type="email"] { flex-grow: 1; padding: 10px; border: none; border-radius: 6px; font-size: 1rem; color: white; background-color: #006400; }
+  footer input[type="email"]::placeholder { color: #cceacb; }
+  footer button { background: #a4d792; border: none; padding: 10px 25px; font-weight: 700; color: #004b23; border-radius: 6px; cursor: pointer; }
+  footer button:hover { background: #89c15e; }
+  footer .social-links { display: flex; gap: 20px; margin-top: 10px; }
+  footer .social-links a { color: white; text-decoration: none; }
+  footer .social-links a:hover { text-decoration: underline; }
+  footer .bottom-bar { margin-top: 50px; border-top: 1px solid white; padding: 20px 0 0; text-align: center; font-size: 0.9rem; color: white; }
+  footer .bottom-bar a { color: white; text-decoration: none; }
+  footer .bottom-bar a:hover { text-decoration: underline; }
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 768px) {
+    .navbar .nav-links { 
+        display: none; 
+        flex-direction: column; 
+        background-color: #006400; 
+        position: absolute; 
+        top: 60px; 
+        right: 0; 
+        width: 200px; 
+        border-radius: 5px; 
+        padding: 10px; 
+    }
+    .navbar .nav-links.active { display: flex; }
+    .burger { display: block; }
+    .dropdown-content { position: relative; top: 0; left: 0; min-width: auto; box-shadow: none; background-color: #fff; }
+    footer .footer-container { flex-direction: column; gap: 30px; }
+  }
+
+  /* ---------------- Flash Messages ---------------- */
+  .flash { background-color: #ffeb3b; color: #000; padding: 10px 15px; border-radius: 5px; margin-bottom: 15px; max-width: 600px; margin-left: auto; margin-right: auto; }
+</style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{{ url_for('home') }}">BloomWatch</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)">Features ▾</a>
+                <div class="dropdown-content">
+                    <div class="card"><h3><a href="{{ url_for('upload') }}">Upload Data</a></h3></div>
+                    <div class="card"><h3><a href="{{ url_for('analysis') }}">Custom Analysis</a></h3></div>
+                    <div class="card"><h3><a href="{{ url_for('ai_suggestions') }}">AI Suggestions</a></h3></div>
+                    <div class="card"><h3><a href="{{ url_for('chatbot') }}">AI Chatbot</a></h3></div>
+                    <div class="card"><h3><a href="{{ url_for('history') }}">History</a></h3></div>
+                    <div class="card"><h3><a href="{{ url_for('ai_pridiction') }}">AI Prediction</a></h3></div>
+                </div>
+            </li>
+
+            {% if username %}
+                <li><a href="#">Hello, {{ username }}</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
+            {% endif %}
+
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+        <div class="burger"><div></div><div></div><div></div></div>
+    </nav>
+
+    <!-- Flash messages -->
+    <div style="padding: 20px;">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Page Content -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+
+        <div class="footer-section">
+          <h4>About BloomWatch</h4>
+          <p>BloomWatch uses AI to help you monitor, analyze, and optimize plant growth. Our mission is to empower gardeners and farmers with data-driven insights for healthier, sustainable cultivation.</p>
+          <p>Committed to innovation and sustainability since 2025.</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('features') }}">Features</a></li>
+            <li><a href="{{ url_for('upload') }}">Upload Data</a></li>
+            <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p>Email: <a href="mailto:support@bloomwatch.com">swapnilg@gmail.com</a></p>
+          <p>Phone: <a href="tel:+15551234567">8605887561</a></p>
+          <p>Address: SNJB College</p>
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="https://facebook.com/bloomwatch" target="_blank">Facebook</a>
+            <a href="https://twitter.com/bloomwatch" target="_blank">Twitter</a>
+            <a href="https://instagram.com/bloomwatch" target="_blank">Instagram</a>
+            <a href="https://linkedin.com/company/bloomwatch" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="bottom-bar">
+        © 2025 BloomWatch. All rights reserved. | 
+        <a href="/privacy_policy">Privacy Policy</a> | 
+        <a href="/terms_of_service">Terms of Service</a>
+      </div>
+    </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Burger toggle
+    const burger = document.querySelector(".burger");
+    const nav = document.querySelector(".nav-links");
+    burger.addEventListener("click", () => nav.classList.toggle("active"));
+
+    // Dropdown toggle
+    const dropdown = document.querySelector('.dropdown');
+    const dropdownContent = dropdown.querySelector('.dropdown-content');
+    dropdown.querySelector('a').addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownContent.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target)) {
+            dropdownContent.classList.remove('show');
+        }
+    });
+});
+</script>
+</body>
+</html>

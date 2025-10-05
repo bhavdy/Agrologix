@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% block title %}Home - BloomWatch{% endblock %}
+
+{% block content %}
+<style>
+  /* Fix overflow */
+  body, html {
+    overflow-x: hidden;
+  }
+
+  /* Home Hero Section */
+  .home-hero {
+    background-color: white;  /* changed from green to white */
+    /* Remove background image for clarity */
+    /* background-image: url('https://via.placeholder.com/1400x700'); */
+    color: #006400; /* green text instead of white */
+
+    text-align: center;
+    min-height: calc(100vh - 70px);
+    padding: 120px 15px 80px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    max-width: 100%; /* Added max-width to match navbar */
+    margin: 0 auto; /* center horizontally */
+    width: 100%;
+  }
+  .home-hero h1 {
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .home-hero p {
+    font-size: 1.7rem;
+    margin-bottom: 35px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.3;
+  }
+  .home-hero .btn {
+    background-color: #006400; /* dark green */
+    color: white;
+    padding: 10px 24px;  /* smaller padding for smaller button */
+    font-weight: 700;
+    font-size: 1rem; /* smaller font size */
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 100, 0, 0.6);
+    transition: background-color 0.3s ease;
+    display: inline-block;
+     max-width: 700px;
+     margin-left: 520px;
+  }
+  
+  .home-hero .btn:hover {
+    background-color: #004d00;
+    box-shadow: 0 6px 14px rgba(0, 77, 0, 0.8);
+  }
+
+  /* Features Section */
+  .features {
+    padding: 70px 15px;
+    background-color: #f5f5f5;
+    text-align: center;
+
+    max-width: 100%; /* align with navbar and home hero */
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .features h2 {
+    font-size: 2.6rem;
+    color: #006400;
+    margin-bottom: 15px;
+  }
+  .features p.subtitle {
+    color: #444;
+    font-size: 1.15rem;
+    margin-bottom: 45px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+  .feature-box {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+  }
+  .feature-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 26px rgba(0, 100, 0, 0.18);
+  }
+  .feature-icon {
+    font-size: 2.2rem;
+    color: #228B22;
+    margin-bottom: 20px;
+  }
+  .feature-box h3 {
+    color: #006400;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+  }
+  .feature-box p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.45;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background-color: white;
+    color: #006400;
+    text-align: center;
+    padding: 70px 15px;
+
+    max-width: 100%; /* align with other sections */
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .cta-section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+  .cta-section p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+  }
+  .cta-section .btn {
+    background-color: #006400;
+    color:white;
+    padding: 16px 44px;
+    border-radius: 9px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.15rem;
+    box-shadow: 0 5px 18px rgba(255, 255, 255, 0.85);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .cta-section .btn:hover {
+    background-color: #e0ffe0;
+    color: #145214;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .home-hero {
+      padding: 80px 10px 60px;
+      min-height: calc(100vh - 60px);
+    }
+    .home-hero h1 {
+      font-size: 2.6rem;
+    }
+    .home-hero p {
+      font-size: 1.15rem;
+      max-width: 90%;
+    }
+    .home-hero .btn {
+      padding: 8px 18px;
+      font-size: 0.9rem;
+    }
+    .features {
+      padding: 50px 10px;
+    }
+    .features h2 {
+      font-size: 2rem;
+    }
+    .features p.subtitle {
+      font-size: 1rem;
+    }
+    .features-grid {
+      gap: 20px;
+    }
+    .feature-box h3 {
+      font-size: 1.2rem;
+    }
+    .cta-section {
+      padding: 50px 10px;
+    }
+    .cta-section h2 {
+      font-size: 1.8rem;
+    }
+    .cta-section p {
+      font-size: 1.1rem;
+    }
+    .cta-section .btn {
+      padding: 14px 32px;
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<section class="home-hero">
+  <h1>Welcome to BloomWatch</h1>
+  <p>Your go-to solution for monitoring, analyzing, and optimizing plant growth using cutting-edge AI technology.</p>
+  <a href="{{ url_for('features') }}" class="btn">Explore Features</a>
+</section>
+
+<section class="features">
+  <h2>Features</h2>
+  <p class="subtitle">Comprehensive tools to boost your plant health and yields</p>
+  <div class="features-grid">
+    <div class="feature-box">
+      <div class="feature-icon">📤</div>
+      <h3>Upload Your Data</h3>
+      <p>Seamlessly upload your plant growth data and environmental metrics.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">📊</div>
+      <h3>Custom Analysis</h3>
+      <p>Get tailored insights specific to your plants and growth conditions.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">🤖</div>
+      <h3>AI Suggestions</h3>
+      <p>Receive smart recommendations powered by AI to improve your yields.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">💬</div>
+      <h3>AI Chatbot</h3>
+      <p>Chat with our AI assistant for instant help and advice.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to grow smarter?</h2>
+  <p>Join thousands of growers leveraging BloomWatch for better harvests.</p>
+  <a href="{{ url_for('signup') }}" class="btn">Get Started</a>
+</section>
+
+{% endblock %}

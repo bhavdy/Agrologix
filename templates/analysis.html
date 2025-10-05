@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .analysis-container {
+        max-width: 900px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 30px 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #006400;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #006400;
+    }
+
+    select {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 12px 20px;
+        border: none;
+        background-color: #006400;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #004d00;
+    }
+
+    .graph-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .graph-container img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .history {
+        margin-top: 40px;
+    }
+
+    .history h3 {
+        color: #006400;
+        margin-bottom: 15px;
+    }
+
+    .history-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .history-item {
+        background: #f5f5f5;
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        flex: 1 1 200px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .history-item img {
+        width: 100%;
+        max-height: 150px;
+        object-fit: contain;
+        margin-top: 10px;
+    }
+
+    .flashes {
+        margin-bottom: 20px;
+        padding: 10px;
+        background-color: #e0ffe0;
+        border: 1px solid #00aa00;
+        border-radius: 5px;
+        color: #006400;
+    }
+</style>
+
+<div class="analysis-container">
+    <h2>Custom Data Analysis</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flashes">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% if filename %}
+        <p><strong>Uploaded CSV:</strong> {{ filename }}</p>
+        <form method="POST">
+            <div>
+                <label for="col_x">X-axis:</label>
+                <select name="col_x" required>
+                    {% for col in columns %}
+                        <option value="{{ col }}">{{ col }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="col_y">Y-axis:</label>
+                <select name="col_y" required>
+                    {% for col in columns %}
+                        <option value="{{ col }}">{{ col }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <button type="submit">Generate Graph</button>
+            </div>
+        </form>
+
+        {% if graph_url %}
+            <div class="graph-container">
+                <h3>Generated Graph:</h3>
+                <img src="{{ graph_url }}" alt="Graph">
+            </div>
+        {% endif %}
+
+        <div class="history">
+            <h3>Previous Analysis History</h3>
+            <div class="history-list">
+                {% for h in history %}
+                    <div class="history-item">
+                        <strong>{{ h.x }} vs {{ h.y }}</strong>
+                        <img src="{{ h.graph }}" alt="Graph">
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <p>No file uploaded yet. <a href="{{ url_for('upload') }}">Upload CSV</a></p>
+    {% endif %}
+</div>
+{% endblock %}
